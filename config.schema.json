@@ -1,0 +1,53 @@
+{
+  "pluginAlias": "AutomatePulsePro",
+  "pluginType": "platform",
+  "singular": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "title": "Name",
+        "type": "string",
+        "default": "Automate Pulse Pro"
+      },
+      "host": {
+        "title": "Hub IP address",
+        "type": "string",
+        "format": "ipv4"
+      },
+      "port": {
+        "title": "Port",
+        "type": "integer",
+        "default": 1487,
+        "minimum": 1,
+        "maximum": 65535
+      },
+      "pollInterval": {
+        "title": "Position check interval (seconds)",
+        "type": "integer",
+        "default": 300,
+        "minimum": 60
+      },
+      "reversePosition": {
+        "title": "Reverse position",
+        "type": "boolean",
+        "default": false,
+        "description": "Turn on if open and closed percentages are the wrong way round."
+      },
+      "exclude": {
+        "title": "Shade IDs to leave out",
+        "type": "array",
+        "items": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9]{3}$"
+        }
+      }
+    },
+    "required": [
+      "name",
+      "host"
+    ],
+    "additionalProperties": false
+  },
+  "strictValidation": false
+}

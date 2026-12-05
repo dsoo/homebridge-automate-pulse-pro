@@ -1,0 +1,54 @@
+{
+  "name": "homebridge-automate-pulse-pro",
+  "displayName": "Automate Pulse Pro",
+  "type": "module",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Homebridge plugin for Rollease Acmeda Automate shades on a Pulse Pro hub, over the local network.",
+  "license": "MIT",
+  "homepage": "https://github.com/dsoo/homebridge-automate-pulse-pro#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dsoo/homebridge-automate-pulse-pro.git"
+  },
+  "bugs": {
+    "url": "https://github.com/dsoo/homebridge-automate-pulse-pro/issues"
+  },
+  "keywords": [
+    "homebridge-plugin",
+    "supports-hap",
+    "rollease",
+    "acmeda",
+    "automate",
+    "shades"
+  ],
+  "main": "dist/index.js",
+  "files": [
+    "dist",
+    "config.schema.json",
+    "CHANGELOG.md",
+    "LICENSE",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || ^26.0.0",
+    "homebridge": "^1.8.0 || ^2.0.0"
+  },
+  "scripts": {
+    "build": "rimraf ./dist && tsc",
+    "lint": "eslint . --max-warnings=0",
+    "test": "npm run build && node --test test/plugin.test.js",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.2.0",
+    "eslint": "^10.9.0",
+    "homebridge": "^2.4.0",
+    "rimraf": "^6.1.3",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0"
+  }
+}
